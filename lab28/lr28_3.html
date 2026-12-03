@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>28_3</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="1000" height="1000"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const context = canvas.getContext('2d');
+        context.translate(25, 25);
+
+        for (let scale = 1; scale <= 4; scale++) {
+            context.beginPath();
+            context.rect(20 * scale, 20 * scale, 20 * scale, 20 * scale);
+            context.fillStyle = 'black';
+            context.fill();
+            context.stroke();
+            context.closePath();
+            context.translate(scale * 10, scale * 10);
+            context.rotate(Math.PI + (scale-1,3));
+        }
+    </script>
+</body>
+
+</html>

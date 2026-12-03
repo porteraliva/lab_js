@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr14_1</title>
+</head>
+
+<body>
+    <script>
+        class Fairy_tale_hero {
+            constructor(fairyTale) {
+                this.fairyTale = fairyTale;
+            }
+            introduce(name) {
+                console.log(`${name} персонаж из сказки "${this.fairyTale}" `);
+            }
+        }
+
+        class Character extends Fairy_tale_hero {
+            constructor(fairyTale, type) {
+                super(fairyTale);
+                this.type = type;
+            }
+
+            introduce(name) {
+                console.log(`${name} - это ${this.type} персонаж из сказки "${this.fairyTale}" `);
+            }
+        }
+
+        const positiveChar1 = new Character("Русалочка", "положительный");
+        const positiveChar2 = new Character("Русалочка", "положительный");
+        const positiveChar3 = new Character("Русалочка", "положительный");
+        const negativeChar1 = new Character("Крокодил гена и его друзья", "негативный");
+        const negativeChar2 = new Character("Илья Муромец и Соловей-разбойник", "негативный");
+        const negativeChar3 = new Character("Колобок", "негативный");
+
+        positiveChar1.introduce("Паскаль");
+        negativeChar1.introduce("Шапокляк");
+        negativeChar2.introduce("Соловей-разбойник");
+        negativeChar3.introduce("Волк");
+
+
+    </script>
+</body>

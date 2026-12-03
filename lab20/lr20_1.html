@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>20_1</title>
+    <style id="style1">
+        * {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #262A33;
+            color: white;
+        }
+
+        button {
+            background-color: #44FFB0;
+            color: #262A33;
+            padding: 10px 10px;
+            border: none;
+        }
+    </style>
+    <style id="style2">
+        * {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: #262A33;
+        }
+
+        button {
+            background-color: #262A33;
+            color: #44FFB0;
+            padding: 10px 10px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Блог о кастомизации</h1>
+
+    <p>Все о кастоме</p>
+    <button id="style-button">Изменить стиль страницы</button>
+    
+
+    <script>
+        var styleButton = document.getElementById("style-button");
+        var currentStyle = "style1";
+        var listItems = document.querySelectorAll("li");
+
+
+        styleButton.addEventListener("click", function () {
+            if (currentStyle == "style1") {
+                document.styleSheets[0].disabled = true;
+                document.styleSheets[1].disabled = false;
+                currentStyle = "style2";
+            } else {
+                document.styleSheets[1].disabled = true;
+                document.styleSheets[0].disabled = false;
+                currentStyle = "style1";
+
+            }
+        });
+
+        var opacity = 1;
+        function changeOpacity() {
+            var list = document.querySelectorAll('li');
+            opacity -= 0.1;
+            if (opacity <= 0) {
+                opacity = 1;
+            }
+            list.forEach(function (item) {
+                item.style.opacity = opacity;
+            });
+        }
+
+    </script>
+</body>
+
+</html>

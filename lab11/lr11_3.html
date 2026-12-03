@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr11_3</title>
+</head>
+
+<body>
+    <p id="result"></p>
+    <script>
+        var arr = [];
+
+        while (true) {
+            var element = prompt("Введите элемент массива:");
+
+            if (element === null || element.length === 0) {
+                break;
+            } else if (!isNaN(element)) {
+                arr.push(Number(element));
+                console.log("Массив:", arr);
+            } else {
+                console.log("Введите другое значение");
+            }
+        }
+
+        function findAverage(arr) {
+            var sum = 0;
+            for (var i = 0; i < arr.length; i++) {
+                sum += arr[i];
+            }
+            var average = sum / arr.length;
+            return average;
+        }
+
+        var averageValue = findAverage(arr);
+
+        function checkValue(arr, value) {
+            for (var i = 0; i < arr.length; i++) {
+                if (arr[i] === value) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        if (checkValue(arr, averageValue)) {
+            console.log("В массиве есть элемент, соответствующий среднему значению");
+        } else {
+            console.log("В массиве нет элемента, соответствующего среднему значению");
+        }
+
+    </script>
+</body>
+
+</html>

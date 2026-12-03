@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поры года</title>
+</head>
+
+<body>
+    <h1>Поры года</h1>
+    <script>
+        var currentDate = new Date();
+        var currentMonth = currentDate.getMonth();
+        var season;
+        if (currentMonth === 11 || currentMonth <= 1) {
+            season = "Зима";
+        } else if (currentMonth >= 2 && currentMonth <= 4) {
+            season = "Весна";
+        } else if (currentMonth >= 5 && currentMonth <= 7) {
+            season = "Лето";
+        } else {
+            season = "Осень";
+        }
+        var months;
+        if (season === "Зима") {
+            months = "Декабрь, Январь, Февраль";
+        } else if (season === "Весна") {
+            months = "Март, Апрель, Май";
+        } else if (season === "Лето") {
+            months = "Июнь, Июль, Август";
+        } else {
+            months = "Сентябрь, Октябрь, Ноябрь";
+        }
+        var message = "Сезон: " + season + ". Месяцы: " + months + ".";
+        document.write(message);
+    </script>
+</body>
+
+</html>

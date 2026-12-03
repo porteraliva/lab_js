@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20_3</title>
+    <style>
+        #progress-bar {
+            width: 200px;
+        }
+
+        #progress {
+            background-color: #262A33;
+            text-align: center;
+            color: #44FFB0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-bar">
+        <div id="progress"></div>
+    </div>
+    <script>
+        var progress = document.getElementById("progress");
+        var width = 0;
+        var intervalId = setInterval(function () {
+            if (width >= 100) {
+                clearInterval(intervalId);
+            } else {
+                width++;
+                progress.style.width = width + "%";
+                progress.innerHTML = width + "%";
+            }
+        }, 50);
+    </script>
+</body>
+
+</html>

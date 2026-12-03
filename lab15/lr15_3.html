@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr15_3</title>
+</head>
+
+<body>
+    <button onclick="changeWidth()">Изменить ширину окна</button>
+
+    <p id="browser-name"></p>
+   
+    <script>
+    function changeWidth() {
+    window.resizeTo(50, 400); // изменяем размер окна на 800x600
+  }
+ // первый способ
+ document.getElementById("browser-name").innerHTML = "Название браузера: " + navigator.userAgent;
+
+// второй способ
+setTimeout(function() {
+ document.getElementById("browser-name").innerHTML = "Название браузера: " + navigator.userAgent;
+}, 7000);
+
+// третий способ
+window.onload = function() {
+ document.getElementById("browser-name").innerHTML = "Название браузера: " + navigator.userAgent;
+};
+ </script>
+    </script>
+   </body>
+   </html>

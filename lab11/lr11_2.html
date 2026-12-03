@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr11_2</title>
+</head>
+
+<body>
+    <script>
+
+        function enter() {
+            let day = parseInt(prompt('Введите число от 1 до 7:'));
+            if (day >= 1 && day <= 7) {
+                alert('Переменная инициализирована');
+            } else
+            alert('Некорректное значение');
+            window.day_week = day;
+        }
+        function printing() {
+            switch (day_week) {
+                case 1:
+                    alert('Понедельник');
+                    5
+                    break;
+                case 2:
+                    alert('Вторник');
+                    break;
+                case 3:
+                    alert('Среда');
+                    break;
+                case 4:
+                    alert('Четверг');
+                    break;
+                case 5:
+                    alert('Пятница');
+                    break;
+                case 6:
+                    alert('Суббота');
+                    break;
+                case 7:
+                    alert('Восресенье');
+                    break;
+                default:
+                    alert('Нет подходящего значения');
+            }
+        }
+        enter();
+        printing();
+    </script>
+</body>
+
+</html>

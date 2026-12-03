@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>29</title>
+    <style>
+        canvas {
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="myCanvas" width="400" height="400"></canvas>
+    <canvas id="myCanvas2" width="400" height="400"></canvas>
+    <canvas id="myCanvas3" width="400" height="400"></canvas>
+    <canvas id="myCanvas4" width="300" height="300"></canvas>
+    <script>
+        var canvas = document.getElementById("myCanvas");
+        var context = canvas.getContext("2d");
+
+        context.beginPath();
+        context.fillStyle = 'rgba(255, 215, 0, 0.25)';
+        context.fillRect(25, 100, 350, 35);
+        context.closePath();
+
+        context.beginPath();
+        context.fillStyle = 'rgba(255, 215, 0, 0.5)';
+        context.fillRect(25, 135, 350, 35);
+        context.closePath();
+
+        context.beginPath();
+        context.fillStyle = 'rgba(255, 215, 0, 0.75)';
+        context.fillRect(25, 170, 350, 35);
+        context.closePath();
+
+        context.beginPath();
+        context.fillStyle = 'rgba(255, 215, 0, 1)';
+        context.fillRect(25, 205, 350, 35);
+        context.closePath();
+
+        context.fillStyle = 'rgba(0, 0, 0, 0.25)';
+        context.font = '10px Arial';
+        context.fillText('opacity = 25%', 35, 120);
+
+        context.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        context.font = '10px Arial';
+        context.fillText('opacity = 50%', 35, 155);
+
+        context.fillStyle = 'rgba(0, 0, 0, 0.75)';
+        context.font = '10px Arial';
+        context.fillText('opacity = 75%', 35, 190);
+
+        context.fillStyle = 'rgba(0, 0, 0, 1)';
+        context.font = '10px Arial';
+        context.fillText('opacity = 100%', 35, 225);
+
+        var canvas2 = document.getElementById("myCanvas2");
+        var context2 = canvas2.getContext("2d");
+
+        context2.fillStyle = "red";
+        context2.fillRect(20, 20, 75, 50);
+        context2.globalCompositeOperation = "source-over";
+        context2.fillStyle = "blue";
+        context2.fillRect(50, 50, 75, 50);
+
+        context2.fillStyle = "red";
+        context2.fillRect(150, 20, 75, 50);
+        context2.globalCompositeOperation = "destination-over";
+        context2.fillStyle = "yellow";
+        context2.fillRect(180, 50, 75, 50);
+        context2.globalCompositeOperation = "lighter";
+        context2.fillStyle = "green";
+        context2.arc(150, 50, 50, 0, Math.PI * 2);
+        context2.fill();
+
+        var canvas3 = document.getElementById("myCanvas3");
+        var context3 = canvas3.getContext("2d");
+
+        context3.fillStyle = "red";
+        context3.fillRect(20, 20, 75, 50);
+        context3.globalCompositeOperation = "source-over";
+        context3.fillStyle = "blue";
+        context3.fillRect(50, 50, 75, 50);
+
+        context3.fillStyle = "red";
+        context3.fillRect(150, 20, 75, 50);
+        context3.globalCompositeOperation = "xor";
+        context3.fillStyle = "yellow";
+        context3.fillRect(180, 50, 75, 50);
+        context3.globalCompositeOperation = "destination-out ";
+        context3.fillStyle = "green";
+        context3.arc(150, 50, 50, 0, Math.PI * 2);
+        context3.fill();
+
+        var canvas4 = document.getElementById("myCanvas4");
+        var context4 = canvas4.getContext("2d");
+
+        context4.rect(50, 20, 200, 120);
+        context4.stroke();
+        context4.clip();
+
+
+        context4.fillStyle = "red";
+        context4.fillRect(0, 0, 150, 100);
+
+    </script>
+</body>
+
+</html>

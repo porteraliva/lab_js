@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21_1</title>
+</head>
+
+<body>
+    <form>
+        <label for="name">Модель:</label>
+        <input type="text" id="name" name="name"><br><br>
+
+        <label for="floor">Пол:</label>
+        <input type="radio" id="male" name="floor" value="laminat">
+        <label for="laminat">Ламинат</label>
+        <input type="radio" id="linoleum" name="floor" value="linoleum">
+        <label for="linoleum">Линолеум</label>
+        <input type="radio" id="parket" name="floor" value="parket">
+        <label for="parket">Паркет</label><br><br>
+
+        <label for="color">Цвет:</label>
+        <select id="color" name="color">
+            <option value="bereza">Береза</option>
+            <option value="cherry">Вишня</option>
+            <option value="dark_oreh">Темный орех</option>
+            <option value="light_oreh">Светлый орех</option>
+            <option value="buk_bavaria">Бук бавария</option>
+            <option value="olha">Ольха</option>
+            <option value="dub_sedan">Дуб седан</option>
+            <option value="duv_rustem">Дуб рустикал</option>
+            <option value="muhon">Мухонь</option>
+        </select><br><br>
+
+        <label for="where">Где:</label><br>
+        <input type="checkbox" id="kitchen" name="where" value="kitchen">
+        <label for="kitchen">Кухня</label><br>
+        <input type="checkbox" id="bedroom" name="where" value="bedroom">
+        <label for="bedroom">Спальня</label><br>
+        <input type="checkbox" id="hall" name="where" value="hall">
+        <label for="hall">Зал</label><br>
+        <input type="checkbox" id="bathroom" name="where" value="bathroom">
+        <label for="bathroom">Ванная</label><br>
+        <input type="checkbox" id="wc" name="where" value="wc">
+        <label for="wc">Туалет</label><br>
+        <input type="checkbox" id="lobby" name="where" value="lobby">
+        <label for="lobby">Прихожая</label><br>
+        <input type="checkbox" id="balcon" name="where" value="balcon">
+        <label for="balcon">Лоджия</label><br><br>
+
+        <label for="address">Адрес:</label><br>
+        <textarea id="address" name="address" rows="10" cols="40"></textarea><br><br>
+
+        <button type="button">Зачем</button>
+        <button type="reset">Очистить</button>
+        <input type="submit" value="Отправить">
+    </form>
+</body>
+
+</html>

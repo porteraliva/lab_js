@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_3</title>
+</head>
+
+<body>
+    <div id="hi">хай</div>
+    <script>
+        var elementById = document.getElementById("hi");
+
+        var elementByTagName = document.getElementsByTagName("div")[0];
+
+        var elementByHierarchy = document.body.children[0];
+
+        var areEqual = elementById === elementByTagName && elementByTagName === elementByHierarchy;
+
+        console.log("по id - ", elementById);
+        console.log("по тэгу - ", elementByTagName);
+        console.log("по дочерним элементам - ", elementByHierarchy);
+        console.log("проверка на равность - ", areEqual);
+    </script>
+</body>
+
+</html>

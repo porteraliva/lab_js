@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2</title>
+    <style>
+        canvas {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="Canvas" width="1000" height="200"></canvas>
+
+    <script>
+        let canvas = document.getElementById("Canvas");
+        let context = canvas.getContext("2d");
+        let car = {
+           
+            k1X:10,
+            k2X:280,
+            k3X:280,
+            k4X:220,
+            k5X:190,
+            k6X:100,
+            k7X:90,
+            k8X:10,
+            k9X:10,
+            k1Y:150,
+            k2Y:150,
+            k3Y:110,
+            k4Y:110,
+            k5Y:75,
+            k6Y:75,
+            k7Y:110,
+            k8Y:110,
+            k9Y:153,
+
+            s1X:105,
+            s2X:98,
+            s3X:212,
+            s4X:188,
+            s5X:107,
+            s1Y:82,
+            s2Y:112,
+            s3Y:112,
+            s4Y:82,
+            s5Y:82,
+           
+
+            f1X:260,
+            f1Y:115,
+            f1H:20,
+            f1W:15,
+
+
+            a1X: 70,
+            a1Y: 172,
+            a1R: 20,
+            a1A1: 0,
+            a1A2: 2 * Math.PI,
+
+            a2X: 230,
+            a2Y: 172,
+            a2R: 20,
+            a2A1: 0,
+            a2A2: 2 * Math.PI,
+
+
+            xx1: 40,
+            yy1: 172,
+
+            speed: 0,
+
+            a: 0
+        }
+
+        function drawCar() {
+            context.lineWidth = 5;
+            context.beginPath();
+            context.moveTo( car.k1X,  car.k1Y);
+            context.lineTo( car.k2X,  car.k2Y);
+            context.lineTo( car.k3X,  car.k3Y);
+            context.lineTo( car.k4X,  car.k4Y);
+            context.lineTo( car.k5X, car.k5Y);
+            context.lineTo( car.k6X,  car.k6Y);
+            context.lineTo( car.k7X,  car.k7Y);
+            context.lineTo( car.k8X,  car.k8Y);
+            context.lineTo( car.k9X,  car.k9Y);
+            context.stroke();
+
+            context.beginPath();
+            context.moveTo( car.s1X,  car.s1Y);
+            context.lineTo( car.s2X,  car.s2Y);
+            context.lineTo( car.s3X,  car.s3Y);
+            context.lineTo( car.s4X,  car.s4Y);
+            context.lineTo( car.s5X,  car.s5Y);
+            context.fill();
+
+            context.fillRect(car.f1X, car.f1Y, car.f1H, car.f1W);
+        
+
+
+            context.save();
+            context.translate(car.a1X, car.a1Y);
+            context.rotate(car.a);
+            context.beginPath();
+            context.arc(0, 0, car.a1R, 0, Math.PI);
+            context.arc(0, 0, car.a1R, car.a1A1, car.a1A2);
+            context.stroke();
+            context.restore();
+
+            
+
+            context.save();
+            context.translate(car.a2X, car.a2Y);
+            context.rotate(car.a);
+            context.beginPath();
+            context.arc(0, 0, car.a2R, 0, Math.PI);
+            context.arc(0, 0, car.a2R, car.a2A1, car.a2A2);
+            context.stroke();
+            context.restore();
+
+            context.beginPath();
+            context.arc(car.a3X, car.a3Y, car.a3R, car.a3A1, car.a3A2);
+            context.stroke();
+        }
+
+        function updateCar() {
+            car.k1X+= car.speed;
+            car.k2X+= car.speed;
+            car.k3X+= car.speed;
+            car.k4X+= car.speed;
+            car.k5X+= car.speed;
+            car.k6X+= car.speed;
+            car.k7X+= car.speed;
+            car.k8X+= car.speed;
+            car.k9X+= car.speed;
+
+            car.s1X+= car.speed;
+            car.s2X+= car.speed;
+            car.s3X+= car.speed;
+            car.s4X+= car.speed;
+            car.s5X+= car.speed;
+
+            car.f1X+= car.speed;
+
+            car.r1X += car.speed;
+            car.r2X += car.speed;
+            car.r3X += car.speed;
+
+            car.a1X += car.speed;
+            car.a2X += car.speed;
+            car.a3X += car.speed;
+
+
+            car.a += 0.05;
+
+            if (car.r3X > canvas.width) {
+                car.xx1 -= (canvas.width + 220);
+                car.r1X -= (canvas.width + 220);
+                car.r2X -= (canvas.width + 220);
+                car.r3X -= (canvas.width + 220);
+                car.wX -= (canvas.width + 220);
+                car.a1X -= (canvas.width + 220);
+                car.a2X -= (canvas.width + 220);
+                car.a3X -= (canvas.width + 220);
+            }
+        }
+
+        function draw() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            drawCar();
+        }
+
+        function update() {
+            updateCar();
+        }
+
+        function loop() {
+            draw();
+            update();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+</body>
+
+</html>

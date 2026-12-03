@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>32</title>
+</head>
+<body>
+
+ <input type="file" id="imageUpload" accept="image/*">
+ <button onclick="convertToGreen()">изменить</button>
+
+ <button onclick="saveImage()">сохранить</button>
+ <canvas id="canvas"></canvas>
+</body>
+<script>
+let imgElement = document.getElementById('imageUpload');
+
+let canvas = document.getElementById('canvas');
+let context = canvas.getContext('2d');
+
+function convertToGreen() {
+    let img = new Image();
+    img.src = URL.createObjectURL(imgElement.files[0]);
+    img.onload = function() {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        context.drawImage(img, 0, 0, img.width, img.height);
+        let imageData = context.getImageData(0, 0, img.width, img.height);
+        let data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+            let avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+            data[i] = avg;
+            data[i + 1] = 255;
+            data[i + 2] = avg;
+        }
+        context.putImageData(imageData, 0, 0);
+    }
+}
+
+function saveImage() {
+    let link = document.createElement('a');
+    link.href = canvas.toDataURL('image/jpg');
+    link.download = 'green.jpg';
+    link.click();
+}
+
+
+</script>
+</html>
+
+

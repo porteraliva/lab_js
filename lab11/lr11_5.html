@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr11_5</title>
+</head>
+
+<body>
+    <script>
+        function greeting(name, age, messageFunction) {
+            var greetingMessage;
+            if (age < 18) {
+                greetingMessage = "Привет";
+            } else if (age >= 18 && age < 30) {
+                greetingMessage = "Как поживаете";
+            } else if (age >= 30 && age < 40) {
+                greetingMessage = "Добрый день";
+            } else {
+                greetingMessage = "Как себя чувствуете";
+            }
+            messageFunction(name, greetingMessage);
+        }
+
+        function displayMessage(name, message) {
+            console.log(message , name);
+        }
+
+        greeting("Воробей", 5, displayMessage); 
+        greeting("Не воробей", 22, displayMessage);
+        greeting("Воробушек", 39, displayMessage);
+        greeting("Синица", 90, displayMessage); 
+    </script>
+</body>
+
+</html>

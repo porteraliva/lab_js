@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>21_4</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+           
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #455df9;
+            color: white;
+            border: none;
+        }
+
+        #required {
+            color: red;
+            margin-top: 20px;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Переключатель:</h2>
+    <input type="radio" name="radio" value="да">да
+    <input type="radio" name="radio" value="нет">нет
+    <input type="radio" name="radio" value="другое">другое
+    <br>
+    <h2>Флажки:</h2>
+    <input type="checkbox" name="checkbox1" value="да">да
+    <input type="checkbox" name="checkbox2" value="нет">нет
+    <input type="checkbox" name="checkbox3" value="другое">другое
+    <br>
+    <h2>Cписок:</h2>
+    <select multiple>
+        <option value="да">да</option>
+        <option value="нет">нет</option>
+        <option value="другое">другое</option>
+    </select>
+    <br>
+    <button onclick="showSelected()">Вывод</button>
+    <div id="required"></div>
+    <div id="result"></div>
+    <script>
+        function showSelected() {
+            var radio = document.querySelector('input[name="radio"]:checked');
+            var checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            var select = document.querySelector('select');
+            var selectedOptions = select.selectedOptions;
+            var result = "";
+            var required = document.getElementById("required");
+
+            if (!radio || checkboxes.length === 0 || selectedOptions.length === 0) {
+                required.innerHTML = "<h3>Необходимо выбрать следующие элементы:</h3>";
+                if (!radio) {
+                    required.innerHTML += "<p>- переключатель</p>";
+                }
+                if (checkboxes.length === 0) {
+                    required.innerHTML += "<p>- флажки</p>";
+                }
+                if (selectedOptions.length === 0) {
+                    required.innerHTML += "<p>- список</p>";
+                }
+                return;
+            } else{
+                required.innerHTML = "";
+            } 
+
+            result += "<h2>Выбранные элементы:</h2>";
+
+            if (radio) {
+                result += "<p>Переключатель - " + radio.value + "</p>";
+            }
+
+            if (checkboxes.length > 0) {
+                result += "<p>Флажки - ";
+                for (var i = 0; i < checkboxes.length; i++) {
+                    result += checkboxes[i].value + ", ";
+                }
+
+                result += "</p>";
+            }
+
+            if (selectedOptions.length > 0) {
+                result += "<p>Выпадающий список - ";
+                for (var i = 0; i < selectedOptions.length; i++) {
+                    result += selectedOptions[i].value + ", ";
+                }
+
+                result += "</p>";
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</body>
+
+</html>

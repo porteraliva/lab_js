@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30_2</title>
+    <style>
+        canvas {
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="Canvas" width="200" height="200"></canvas>
+
+    <script>
+        let canvas = document.getElementById("Canvas");
+        let context = canvas.getContext("2d");
+        let cone = {
+            x1: 35,
+            x2: 60,
+            x3: 10,
+            y1: 10,
+            y2: 60,
+            y3: 60,
+            speed: 3
+        }
+        let xy = 0;
+
+        function drawCone() {
+            context.moveTo(cone.x1, cone.y1);
+            context.lineTo(cone.x2, cone.y2);
+            context.lineTo(cone.x3, cone.y3);
+            context.closePath();
+            context.fill();
+            context.stroke();
+        }
+
+        function updateConeX() {
+            cone.x1 += cone.speed;
+            cone.x2 += cone.speed;
+            cone.x3 += cone.speed;
+            if (cone.x2 > canvas.width - 10 || cone.x3 < 10) {
+                xy = 1;
+            }
+        }
+
+        function updateConeY() {
+            cone.y1 += cone.speed;
+            cone.y2 += cone.speed;
+            cone.y3 += cone.speed;
+            if (cone.y2 > canvas.width - 10 || cone.y1 < 10) {
+                xy = 0;
+                cone.speed *= -1;
+            }
+        }
+
+        function draw() {
+            context.reset();
+            drawCone();
+        }
+
+        function update() {
+            if (xy === 0) {
+                updateConeX();
+            }
+            else {
+                updateConeY();
+            }
+        }
+
+        function loop() {
+            draw();
+            update();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>28_2</title>
+    <style>
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <script>
+        var canvas = document.getElementById('canvas');
+        var context = canvas.getContext('2d');
+
+        var x = 50;
+        var y = 50;
+
+        context.fillStyle = "black";
+
+        context.fillRect(x, y, 50, 50);
+
+        var a = 1; // горизонтальное увеличение
+        var b = 0.7;   // горизонтальное скос
+        var c = 0.5;   // вертикальное скос
+        var d = 1.5; // вертикальное увеличение
+        var e = 150;  // горизонтальное смещение
+        var f = 20;  // вертикальное смещение
+
+        context.transform(a, b, c, d, e, f);
+        context.save();
+
+
+        context.transform(a, b, c, d, e, f);
+        context.save();
+
+        context.setTransform(0, 0, 0, 0, 0, 0);
+
+        context.restore();
+        context.fillRect(x, y, 100, 50);
+
+        context.restore();
+        context.fillRect(x, y, 200, 50);
+    </script>
+</body>
+
+</html> 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>lr15</title>
+ <meta charset="utf-8">
+ <script>
+  function openWindow1() {
+   window.open("", "window1", "width=200,height=200,toolbar=no,menubar=no,status=yes,location=no,resizable=yes,scrollbars=yes");
+  }
+
+  function openWindow2() {
+   window.open("", "window2", "width=400,height=400,toolbar=yes,menubar=yes,status=yes,location=no,resizable=yes,scrollbars=no");
+  }
+
+  function goToPage() {
+   window.location.href = "https://lms.bsuir.by/pluginfile.php/409823/mod_resource/content/16/%D0%9B%D0%B0%D0%B1%D0%A015.pdf";
+  }
+
+  function goBack() {
+   window.history.back();
+  }
+ </script>
+</head>
+<body>
+ <button onclick="openWindow1()">New 1</button>
+ <button onclick="openWindow2()">New 2</button>
+
+ <br><br>
+
+ <a href="https://www.google.com/" onclick="goToPage()">use</a>
+
+ <br><br>
+
+ <button onclick="goBack()">Return</button>
+</body>
+</html>

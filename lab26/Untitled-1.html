@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>25_1</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="1000" height="1000">
+        <script>
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+            context.lineWidth = 15;
+
+
+           
+
+            //лестница
+            context.beginPath();
+            context.moveTo(55, 330);
+            context.lineWidth = 5;
+            context.strokeStyle = 'lightgrey';
+            context.lineCap = "butt";
+            context.lineTo(55, 480);
+            context.moveTo(150, 330);
+            context.lineTo(150, 480);
+            context.stroke();
+            context.closePath();
+
+
+            context.beginPath();
+            context.moveTo(55, 350);
+            context.lineWidth = 10;
+            context.strokeStyle = 'grey';
+            context.lineCap = "butt";
+            context.lineTo(150, 350);
+            context.stroke();
+            context.closePath();
+
+
+            context.beginPath();
+            context.lineWidth = 10;
+            context.strokeStyle = "green";
+            context.lineCap = "round";
+            context.moveTo(55, 380);
+            context.lineTo(145, 380);
+            context.moveTo(55, 400)
+            context.lineTo(145, 400);
+            context.moveTo(55, 420)
+            context.lineTo(145, 420);
+            context.moveTo(55, 440)
+            context.lineTo(145, 440);
+            context.stroke();
+            context.closePath();
+
+        </script>
+</body>
+
+</html>

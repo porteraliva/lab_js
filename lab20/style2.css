@@ -1,0 +1,15 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: white;
+    color: #262A33;
+}
+
+button {
+    background-color: #262A33;
+    color: #44FFB0;
+    padding: 10px 10px;
+    border: none;
+}

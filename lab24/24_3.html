@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>24_3</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="500" height="500">
+        <script>
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+            context.strokeStyle = "black";
+
+            context.beginPath();
+            context.moveTo(40, 50);
+            context.lineTo(40, 70);
+            context.lineTo(80, 60);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.arc(100, 60, 15, 0, 2 * Math.PI, false);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.moveTo(160, 50);
+            context.lineTo(160, 70);
+            context.lineTo(120, 60);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.arc(100, 135, 50, 0, Math.PI, true);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.arc(65, 155, 15, 0, 2 * Math.PI, false);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.arc(135, 155, 15, 0, 2 * Math.PI, false);
+            context.closePath();
+            context.stroke();
+
+            context.strokeRect(155, 110, 80, 15);
+       
+            context.beginPath();
+            context.arc(225,90, 15, 0, 2 * Math.PI, false);
+            context.closePath();
+            context.stroke();
+
+        </script>
+</body>
+
+</html>

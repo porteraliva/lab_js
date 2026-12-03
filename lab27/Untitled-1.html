@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Добавление видео на холст с помощью JavaScript</title>
+</head>
+
+<body>
+    <canvas id="myCanvas" width="800" height="600"></canvas>
+    <div style="width: 400px; height: 200px; border: 1px solid black;"></div>
+    <div style="width: 400px; height: 200px; border: 1px solid black;"></div>
+    <div style="width: 400px; height: 200px; border: 1px solid black;"></div>
+    <video id="myVideo" src="https://www.youtube.com/watch?v=McKyEnaHba0&ab_channel=LosAnimals.mp4" controls></video>
+
+    <script>
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+
+        var video = document.getElementById("myVideo");
+        video.addEventListener('loadedmetadata', function () {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+        }, false);
+
+        video.addEventListener('play', function () {
+            var intervalID = window.setInterval(function () {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height, 0, 400, 400, 200);
+            }, 20);
+        }, false);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Время</title>
+</head>
+
+<body>
+    <button onclick="startTimer()">запустить</button>
+    <button onclick="endTimer()">остановить</button>
+
+    <p id="timerStatus"></p>
+    <div id="timerResult"></div>
+    <script>
+        var startTime;
+        var endTime;
+
+        function startTimer() {
+            startTime = new Date();
+            document.getElementById("timerStatus").innerHTML = "Таймер запущен.";
+        }
+
+        function endTimer() {
+            if (!startTime) {
+                document.getElementById("timerStatus").innerHTML = "Сначала запустите таймер.";
+                return;
+            }
+
+            endTime = new Date();
+            var timeDifference = endTime - startTime;
+            var seconds = Math.floor(timeDifference / 1000);
+
+            var timerResult = document.getElementById("timerResult");
+            timerResult.innerHTML = "Прошло " + seconds + " секунд.";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_5</title>
+</head>
+
+<body>
+    <div class="slider-container">
+        <img id="slider" src="pictures/1.jpg" alt="Img1">
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider');
+      
+        const images = [
+            'pictures/1.jpg',
+            'pictures/2.jpg',
+            'pictures/3.jpg',
+            'pictures/4.jpg',
+            'pictures/5.jpg'
+        ];
+
+        let currentIndex = 0;
+
+        function updateSlider() {
+            slider.src = images[currentIndex];
+            currentIndex = (currentIndex + 1) % images.length;
+        }
+
+        setInterval(updateSlider, 2500); 
+    </script>
+</body>
+
+</html>

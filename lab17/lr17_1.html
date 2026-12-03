@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_1</title>
+</head>
+
+<body>
+    <div id="div1"></div>
+    <div id="div2"></div>
+
+    <div>
+        <h2>привет</h2>
+    </div>
+    <p>пока</p>
+
+    <script>
+
+        var div1 = document.getElementById("div1");
+        var div2 = document.getElementById("div2");
+
+        var bodyChildren = document.body.childNodes;
+
+
+        for (var i = 0; i < bodyChildren.length; i++) {
+            var block1 = bodyChildren[i].cloneNode(true);
+            console.log("block1", div1.appendChild(block1));
+        }
+
+        var all = document.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+            var block2 = all[i].cloneNode(true);
+            console.log("block2", div2.appendChild(block2));
+        }
+    </script>
+</body>
+
+</html>

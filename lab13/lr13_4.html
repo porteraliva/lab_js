@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Среднее значение</title>
+</head>
+
+<body>
+    <label for="numbers">Числа:</label>
+    <input type="text" id="numbers">
+
+    <button onclick="arrayLength()">Вычислить количество</button>
+
+    <div id="arrLength"></div>
+    <script>
+        function arrayLength() {
+            var numbersInput = document.getElementById("numbers");
+            if (numbersInput.value !== '') {
+                var numbersArray = numbersInput.value.split(",").map(Number);
+                var arrLength = document.getElementById("arrLength");
+                arrLength.innerHTML = "Длинна: " + numbersArray.length;
+            } else {
+                var arrLength = document.getElementById("arrLength");
+                arrLength.innerHTML = "Длинна: " + 0;
+            }
+        }
+    </script>
+</body>
+
+</html>

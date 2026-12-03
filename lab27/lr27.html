@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab27</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="700" height="700" "></canvas>
+    <video id="myVideo" srs="https://www.youtube.com/watch?v=McKyEnaHba0&ab_channel=LosAnimals.mp4" controls></video>
+<script>
+    var canvas = document.getElementById('myCanvas');
+    var ctx = canvas.getContext('2d');
+
+    var img = new Image();
+    img.src = 'kar.jpg';
+
+    
+
+    img.onload = function() {
+        
+        ctx.drawImage(img, 0, 0, 100, 100); 
+        ctx.drawImage(img, 100, 0, 100, 100); 
+        ctx.drawImage(img, 200, 0, 100, 100);
+        ctx.drawImage(img, 300, 0, 100, 100);
+        ctx.drawImage(img, 50, 50, 100, 100, 0, 100, 50, 100);
+        ctx.drawImage(img, 50, 50, 100, 100, 100, 100, 300, 300);
+        ctx.drawImage(img, 70, 50, 100, 100, 50, 100, 50, 50);
+        ctx.drawImage(img, 90, 50, 100, 20, 50, 150, 50, 50);
+        ctx.drawImage(img, 100, 100, 50, 50, 0, 200, 100, 50);
+        ctx.drawImage(img, 10, 20, 50, 50, 0, 250, 100, 150);
+      
+       
+        ctx.strokeStyle = 'black'; 
+        ctx.lineWidth = 1;       
+        ctx.strokeRect(0, 0, 100, 100);      
+        ctx.strokeRect(100, 0, 100, 100); 
+        ctx.strokeRect(200, 0, 100, 100);
+        ctx.strokeRect(300, 0, 100, 100); 
+        ctx.strokeRect(0, 100, 50, 100); 
+        ctx.strokeRect(100, 100, 300, 300); 
+        ctx.strokeRect(50, 100, 50, 0); 
+        ctx.strokeRect(50, 150, 50, 50);
+        ctx.strokeRect(0, 200, 100, 50);
+        ctx.strokeRect(0, 250, 100, 150); 
+   
+
+
+        
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Возраст</title>
+</head>
+
+<body>
+    <label for="dob">Дата рождения:</label>
+    <input type="date" id="dob">
+
+    <button onclick="calculateAge()">Определить возраст</button>
+
+    <div id="ageResult"></div>
+    <script>
+        function calculateAge() {
+            var dobInput = document.getElementById("dob");
+            var dob = new Date(dobInput.value);
+
+            var currentDate = new Date();
+
+            var age = currentDate.getFullYear() - dob.getFullYear();
+
+            var currentMonth = currentDate.getMonth();
+            var dobMonth = dob.getMonth();
+            var currentDay = currentDate.getDate();
+            var dobDay = dob.getDate();
+
+            if (currentMonth < dobMonth || (currentMonth === dobMonth && currentDay < dobDay)) {
+                age--;
+            }
+
+            var ageResult = document.getElementById("ageResult");
+            ageResult.innerHTML = "Ваш возраст: " + age + " лет.";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>24_1</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="500" height="500">
+        <script>
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+
+            context.lineWidth = 10;
+            context.strokeRect(50, 100, 160, 120);
+            
+            context.beginPath();
+
+            context.moveTo(20, 100);
+            context.lineTo(130, 10);
+            context.lineTo(240, 100);
+            context.closePath();
+            context.stroke();
+
+            context.fillRect(105, 150, 45, 65);
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Значение</title>
+</head>
+
+<body>
+    <label for="text">Введите строку:</label>
+    <input type="text" id="text">
+    <label for="num">Введите число:</label>
+    <input type="number" id="num">
+    <button onclick="getStringElement()">Получить символ из строки</button>
+    <div id="stringResult"></div>
+    <script>
+        function getStringElement() {
+            var stringInput = document.getElementById("text");
+            var string = stringInput.value;
+            var numInput = document.getElementById("num");
+            var num = numInput.value;
+            var char = string[num - 1];
+            document.getElementById("stringResult").innerHTML = char;
+        }
+    </script>
+</body>
+
+</html>

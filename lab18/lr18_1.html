@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>18</title>
+    <meta charset="utf-8">
+    <style>
+        caption {
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+        }
+    </style>
+
+</head>
+
+<body>
+    <button id="addTable"> 1 </button>
+    <button id="addFirstRow"> 2 </button>
+    <button id="addLastRow"> 3 </button>
+    <button id="addTitleBefore"> 4 </button>
+    <button id="addTitleAfter"> 5 </button>
+    <br>
+    <br>
+    <script>
+        const addTableBtn = document.getElementById("addTable");
+        const addFirstRowBtn = document.getElementById("addFirstRow");
+        const addLastRowBtn = document.getElementById("addLastRow");
+        const addTitleBeforeBtn = document.getElementById("addTitleBefore");
+        const addTitleAfterBtn = document.getElementById("addTitleAfter");
+
+        addTableBtn.addEventListener("click", function () {
+            const table = document.createElement("table");
+            table.setAttribute("id", "myTable");
+
+            const row1 = document.createElement("tr");
+            const cell11 = document.createElement("td");
+            cell11.textContent = "1-1";
+            const cell12 = document.createElement("td");
+            cell12.textContent = "1-2";
+            row1.appendChild(cell11);
+            row1.appendChild(cell12);
+
+            const row2 = document.createElement("tr");
+            const cell21 = document.createElement("td");
+            cell21.textContent = "2-1";
+            const cell22 = document.createElement("td");
+            cell22.textContent = "2-2";
+            row2.appendChild(cell21);
+            row2.appendChild(cell22);
+
+            const row3 = document.createElement("tr");
+            const cell31 = document.createElement("td");
+            cell31.textContent = "3-1";
+            const cell32 = document.createElement("td");
+            cell32.textContent = "3-2";
+            row3.appendChild(cell31);
+            table.appendChild(row1);
+            table.appendChild(row2);
+
+
+            document.body.appendChild(table);
+        });
+
+        addFirstRowBtn.addEventListener("click", function () {
+            const table = document.getElementById("myTable");
+            const row = document.createElement("tr");
+            const cell1 = document.createElement("td");
+            cell1.textContent = "0-1";
+            const cell2 = document.createElement("td");
+            cell2.textContent = "0-2";
+            row.appendChild(cell1);
+            row.appendChild(cell2);
+
+            table.insertBefore(row, table.firstChild);
+        });
+
+        addLastRowBtn.addEventListener("click", function () {
+            const table = document.getElementById("myTable");
+            const row = document.createElement("tr");
+            const cell1 = document.createElement("td");
+            cell1.textContent = "4-1";
+            const cell2 = document.createElement("td");
+            cell2.textContent = "4-2";
+            row.appendChild(cell1);
+            row.appendChild(cell2);
+
+            table.appendChild(row);
+        });
+
+        addTitleBeforeBtn.addEventListener("click", function () {
+            const table = document.getElementById("myTable");
+            const title = document.createElement("caption");
+            title.textContent = "таблица";
+
+            document.body.insertBefore(title, table);
+        });
+
+        addTitleAfterBtn.addEventListener("click", function () {
+            const table = document.getElementById("myTable");
+            const title = document.createElement("caption");
+            title.textContent = "таблица";
+            title.setAttribute("style", "caption-side: bottom;");
+
+           
+            table.parentNode.appendChild(title);
+        });
+    </script>
+</body>
+
+</html>

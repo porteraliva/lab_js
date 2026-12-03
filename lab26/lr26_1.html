@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>26_1</title>
+    <style>
+        #canvas {
+            border: 2px solid #000000;
+            background-color: #ffffff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <canvas id="canvas" width="200" height="200">
+        <script>
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+
+
+            context.font = "bold  30px Times New Romans";
+            context.fillText("Canvas", 20, 50);
+            context.strokeText("Canvas", 20, 75);
+
+            gradient = context.createLinearGradient(20, 125, 60, 125);
+            gradient.addColorStop(0, "green");
+            gradient.addColorStop(.2, "yellow");
+            gradient.addColorStop(1, "blue");
+
+            context.fillStyle = gradient;
+            context.fill();
+            context.fillText("Canvas", 20, 100);
+
+            gradient = context.createLinearGradient(20, 125, 60, 125);
+            gradient.addColorStop(0, "green");
+            gradient.addColorStop(.5, "blue");
+            gradient.addColorStop(.95, "yellow");
+            gradient.addColorStop(1, "green");
+            context.fillStyle = gradient;
+            context.fill();
+            context.fillText("Canvas", 20, 125);
+
+            context.clearRect(0, 0, canvas.width, canvas.height);
+
+
+
+            context.lineWidth = 2;
+
+            context.shadowColor = "orange";
+            context.shadowBlur = 10;
+
+            var text = "воробей";        
+            var gradient = context.createLinearGradient(0, 0, canvas.width, 0);
+            gradient.addColorStop(0, "green");
+            gradient.addColorStop(1, "blue");
+            context.fillStyle = gradient;
+            context.setLineDash([15, 2]);
+            context.strokeText(text, 45, 110);
+            context.fillText(text, 45, 110);
+
+            var textWidth = context.measureText(text).width;
+            context.strokeStyle = "lightblue";
+            context.setLineDash([18, 5]);
+            context.strokeRect(35, 80, textWidth + 20, 40);
+
+           
+        </script>
+</body>
+
+</html>

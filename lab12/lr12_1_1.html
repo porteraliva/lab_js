@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Функция</title>
+</head>
+
+<body>
+
+    <table id="table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Ингредиенты</th>
+                <th>Калорийность</th>
+                <th>Кухня</th>
+                <th>Время приготовления</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="name"></td>
+                <td id="ingredients"></td>
+                <td id="calory"></td>
+                <td id="kitchen"></td>
+                <td id="time"></td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        function Bludo(title, ingredients, calory, kitchen, time) {
+            this.title = title;
+            this.ingredients = ingredients;
+            this.calory = calory;
+            this.kitchen = kitchen;
+            this.time = time;
+        }
+        Bludo.prototype.displayInfo = function () {
+            document.getElementById("name").innerText = this.title;
+            document.getElementById("ingredients").innerText = this.ingredients;
+            document.getElementById("calory").innerText = this.calory;
+            document.getElementById("kitchen").innerText = this.kitchen;
+            document.getElementById("time").innerText = this.time;
+        }
+        var blud1 = new Bludo("бутерброд", "хлеб", 250, "традиционная", "2 минуты");
+        
+        blud1.displayInfo();
+5
+        function searchIng() {
+            var ingg = prompt("Введите ингридиент")
+            if (blud1.ingredients === ingg) (
+                alert("Такой ингредиент есть")
+            )
+            console.log(blud1.ing);
+        }
+    </script>
+    <button onclick="searchIng()">Получить</button>
+</body>
+
+</html>

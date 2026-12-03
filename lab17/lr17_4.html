@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_4</title>
+</head>
+
+<body>
+    <div id="block">
+        <img id="gallery" src="pictures/1.jpg" alt="Img1">
+        <p id="name"></p>
+    </div>
+
+    <script>
+ 
+        var images = [
+            { src: "pictures/1.jpg", caption: "смятение" },
+            { src: "pictures/2.jpg", caption: "в зеркале" },
+            { src: "pictures/3.jpg", caption: "раздражение" },
+            { src: "pictures/4.jpg", caption: "немного сплющило" },
+            { src: "pictures/5.jpg", caption: "легкое недоумение" }
+        ];
+
+        var currentIndex = 0; 
+
+        function updateImage() {
+            var image = document.getElementById("gallery");
+            var caption = document.getElementById("name");
+
+            image.src = images[currentIndex].src;
+            caption.textContent = images[currentIndex].caption;
+        }
+
+        var block = document.getElementById("block");
+        block.addEventListener("click", function () {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateImage();
+        });
+
+        updateImage();
+    </script>
+</body>
+</html>

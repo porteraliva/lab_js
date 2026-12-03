@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_6</title>
+</head>
+
+<body>
+    <button id="btn1">конвертер валют</button>
+    <button id="btn2">переводчик</button>
+    <button id="btn3">5 элемент</button>
+    <a id="link" href="#">перейти</a>
+    <script>
+        const link = document.getElementById('link');
+        const btn1 = document.getElementById('btn1');
+        const btn2 = document.getElementById('btn2');
+        const btn3 = document.getElementById('btn3');
+
+        btn1.addEventListener('click', function () {
+            link.href = 'https://myfin.by/converter';
+        });
+
+        btn2.addEventListener('click', function () {
+            link.setAttribute('href', 'https://translate.google.com/?hl=ru');
+        });
+
+        btn3.addEventListener('click', function () {
+            link['href'] = 'https://5element.by/';
+        });
+
+    </script>
+</body>
+
+</html>

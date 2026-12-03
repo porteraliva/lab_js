@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr16_6</title>
+</head>
+
+<body>
+    <label>
+        <input type="radio" name="answer" value="yes" id="yes">да
+    </label>
+    <label>
+        <input type="radio" name="answer" value="no" id="no">нет
+    </label>
+
+    <script>
+        var yes = document.getElementById("yes");
+        var no = document.getElementById("no");
+
+        function check() {
+            if (yes.checked) {
+                yes.parentElement.style.color = "red";
+                no.parentElement.style.color = "blue";
+            } else if (no.checked) {
+                yes.parentElement.style.color = "blue";
+                no.parentElement.style.color = "red";
+            } else {
+                yes.parentElement.style.color = "blue";
+                no.parentElement.style.color = "blue";
+            }
+        }
+
+        yes.addEventListener("change", check);
+        no.addEventListener("change", check);
+        check();
+    </script>
+</body>
+
+</html>

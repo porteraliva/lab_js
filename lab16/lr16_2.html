@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16_2</title>
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <ol id="mList">
+    <li>Январь</li>
+    <li>Февраль</li>
+    <li>Март</li>
+    <li>Апрель</li>
+    <li>Май</li>
+    <li>Июнь</li>
+    <li>Июль</li>
+    <li>Август</li>
+    <li>Сентябрь</li>
+    <li>Октябрь</li>
+    <li>Ноябрь</li>
+    <li>Декабрь</li>
+  </ol>
+
+  <table id="mTable">
+    <tr>
+      <th>№</th>
+      <th>Название месяца</th>
+    </tr>
+  </table>
+
+  <script>
+    var months = document.querySelectorAll("#mList li"); 
+    var table = document.querySelector("#mTable");
+
+    for (var i = 0; i < months.length; i++) {
+      var row = table.insertRow(i + 1);
+      var column1 = row.insertCell(0);
+      var column2 = row.insertCell(1);
+      column1.innerHTML = i + 1;
+      column2.innerHTML = months[i].innerHTML;
+    }
+
+
+  </script>
+</body>
+
+</html>

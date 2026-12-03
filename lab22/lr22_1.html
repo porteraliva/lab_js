@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>22_1</title>
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <p>кто Что  малыши и КРЕПЫШИ буквы, [], x, y, d, [ ], [p,s,о], \, *, %, №, +, $, ?, {439240}</p>
+    <script>
+        let text = document.querySelector('p').textContent;
+        let check1 = /\d(3)./g;
+        let check2 = /\[ \]|\[^ \]|[a-z]|\[^a-z]|x\|y/g;
+        let check3 = /\\|\*|\?|\+/g;
+        let check4 = /\{[0-9]+\}|\{[0-9]+,\}|\{[0-9]+,[0-9]+\}/g;
+        let check5 = /^|$/g;
+        let test = [check1, check2, check3, check4, check5];
+
+        test.forEach((regex, index) => {
+            const matches = text.match(regex);
+            console.log("выражение " + (index + 1) + matches);
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>lr19_3</title>
+ 
+</head>
+<body>
+
+ <div id="e1">Элемент 1</div>
+ <div id="e2">Элемент 2</div>
+ <div id="e3">Элемент 3</div>
+ <div id="e4">Элемент 4</div>
+ <div id="e5">Элемент 5</div>
+
+ <script>
+    
+    window.onload = function() {
+     
+     var el1 = document.getElementById("e1");
+     el1.addEventListener("click", function() {console.log('1 - перехват')}, true);
+     el1.addEventListener("mouseover", function() {console.log('1 - всплытие')});
+  
+     var el2 = document.getElementById("e2");
+     el2.addEventListener("click", function() {console.log('2 - перехват')}, true);
+     el2.addEventListener("mouseover", function() {console.log('2 - всплытие')});
+  
+     var el3 = document.getElementById("e3");
+     el3.addEventListener("click", function() {console.log('3 - перехват')}, true);
+     el3.addEventListener("mouseover", function() {console.log('3 - всплытие')});
+  
+     var el4 = document.getElementById("e4");
+     el4.addEventListener("mouseover", function() {console.log('4 - всплытие')});
+     el4.addEventListener("click", function() {console.log('4 - перехват')}, true);
+
+     var el5 = document.getElementById("e5");
+     el5.addEventListener("click", function() {console.log('5 - перехват')}, true);
+     el5.addEventListener("mouseover", function() {console.log('5 - всплытие')});
+  
+     var event = prompt("событие");
+     var elementId = prompt("id");
+     var element = document.getElementById(elementId);
+     element.dispatchEvent(new Event(event));
+    }
+   </script>
+</body>
+</html>

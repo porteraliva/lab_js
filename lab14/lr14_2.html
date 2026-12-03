@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lr14_2</title>
+</head>
+
+<body>
+    <div id="result"></div>
+    <script>
+         class Fairy_tale_hero {
+            constructor(fairyTale) {
+                this.fairyTale = fairyTale;
+            }
+            introduce(name) {
+                console.log(`${name} персонаж из сказки "${this.fairyTale}" `);
+            }
+        }
+
+        class Character extends Fairy_tale_hero {
+            constructor(fairyTale, type) {
+                super(fairyTale);
+                this.type = type;
+            }
+
+            introduce(name) {
+                console.log(`${name} - это ${this.type} персонаж из сказки "${this.fairyTale}" `);
+            }
+        }
+
+        const positiveChar1 = new Character("Рапунцель", "положительный");
+        const positiveChar2 = new Character("Русалочка", "положительный");
+        const positiveChar3 = new Character("Русалочка", "положительный");
+        const negativeChar1 = new Character("Крокодил гена и его друзья", "негативный");
+        const negativeChar2 = new Character("Илья Муромец и Соловей-разбойник", "негативный");
+        const negativeChar3 = new Character("Колобок", "негативный");
+
+        positiveChar1.introduce("Паскаль");
+        negativeChar1.introduce("Шапокляк");
+        negativeChar2.introduce("Соловей-разбойник");
+        negativeChar3.introduce("Волк");
+
+       
+            
+            document.getElementById("result").textContent = 'Паскаль ' + positiveChar1.type + ' персонаж из сказки ' + '"' + positiveChar1.fairyTale + '"';
+    alert(`Шапокляк - это ${negativeChar1.type} персонаж из сказки "${negativeChar1.fairyTale}"`);
+
+        
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>22_3</title>
+ <meta charset="utf-8">
+</head>
+<body>
+ 
+ <img src="gulag.jpg" alt="пикча 1">
+ <img src="posobie.png" alt="пикча 2">
+ <img src="cat.jpg" alt="пикча 3">
+ <img src="when.jpg" alt="пикча 4">
+ <img src="12.jpg" alt="пикча 5">
+
+ <script>
+  let images = document.getElementsByTagName('img');
+
+
+  let regex = /[a-z0-9]+\.(png|jpg)/g;
+  let filenames = [];
+  for (let i = 0; i < images.length; i++) {
+   let src = images[i].getAttribute('src');
+   let match = src.match(regex);
+   if (match) {
+    filenames.push(match[0]);
+   }
+  }
+  console.log('исходные',filenames);
+
+
+  let newFilenames = [];
+  for (let i = 0; i < filenames.length; i++) {
+   let newFilename = filenames[i].replace(/\.png$/, '.jpg');
+   newFilenames.push(newFilename);
+  }
+  console.log('с заменой',newFilenames);
+ </script>
+</body>
+</html>

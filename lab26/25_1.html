@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>25_1</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="1000" height="1000">
+        <script>
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext('2d');
+            context.lineWidth = 15;
+
+
+            //солнце
+            context.beginPath();
+            context.arc(246, 75, 50, 0, 2 * Math.PI, false);
+            gradient = context.createLinearGradient(150, 60, 180, 135);
+            gradient.addColorStop(0, "orange");
+            gradient.addColorStop(1, "yellow");
+            context.fillStyle = gradient;
+            context.fill();
+            context.closePath();
+
+
+            context.beginPath();
+            context.arc(250, 350, 200, 0, Math.PI, true);
+            context.strokeStyle = 'red';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 185, 0, Math.PI, true);
+            context.strokeStyle = 'orange';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 170, 0, Math.PI, true);
+            context.strokeStyle = 'yellow';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 155, 0, Math.PI, true);
+            context.strokeStyle = 'limegreen';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 140, 0, Math.PI, true);
+            context.strokeStyle = 'deepskyblue';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 125, 0, Math.PI, true);
+            context.strokeStyle = 'blue';
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.arc(250, 350, 110, 0, Math.PI, true);
+            context.strokeStyle = 'purple';
+            context.stroke();
+            context.closePath();
+
+            //лестница
+
+            context.beginPath();
+            context.lineWidth = 2;
+            context.strokeStyle = 'black';
+            context.lineCap = "butt";
+            context.moveTo(200, 350);
+            context.lineTo(200, 500);
+            context.moveTo(300, 350);
+            context.lineTo(300, 500);
+            context.stroke();
+            context.closePath();
+
+
+            context.beginPath();
+            context.moveTo(201, 360);
+            context.lineWidth = 5;
+            context.strokeStyle = 'grey';
+            context.lineCap = "butt";
+            context.lineTo(299, 360);
+            context.stroke();
+            context.closePath();
+
+
+            context.beginPath();
+            context.lineWidth = 5;
+            context.strokeStyle = "blue";
+            context.lineCap = "round";
+            context.moveTo(201, 390);
+            context.lineTo(299, 390);
+            context.stroke();
+            context.closePath();
+
+            context.beginPath();
+            context.lineWidth = 5;
+            context.strokeStyle = "green";
+            context.lineCap = "square";
+            context.moveTo(201, 420)
+            context.lineTo(299, 420);
+            context.moveTo(201, 450)
+            context.lineTo(299, 450);
+            context.moveTo(201, 480)
+            context.lineTo(299, 480);
+            context.stroke();
+            context.closePath();
+
+        </script>
+</body>
+
+</html>

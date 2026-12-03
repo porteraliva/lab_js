@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17_2</title>
+</head>
+
+<body>
+  <button onclick="createList()">создать список</button>
+  <button onclick="addFirst()">добавить элемент в начало</button>
+  <button onclick="addLast()">добавить элемент в конец</button>
+  <button onclick="changeColor()">изменить цвет </button>
+
+  <script>
+
+    function createList() {
+      var ul = document.createElement("ul");
+      document.body.appendChild(ul);
+    }
+
+    function addFirst() {
+      var ul = document.querySelector("ul");
+      var li = document.createElement("li");
+      var text = document.createTextNode("в начале");
+      li.appendChild(text);
+      ul.insertBefore(li, ul.firstChild);
+      var liL = ul.getElementsByTagName("li");
+      for (var i = 0; i < liL.length; i++) {
+        liL[i].style.color = "black";
+      }
+    }
+
+    function addLast() {
+      var ul = document.querySelector("ul");
+      var li = document.createElement("li");
+      var text = document.createTextNode("в конце");
+      li.appendChild(text);
+      ul.appendChild(li);
+      var liL = ul.getElementsByTagName("li");
+      for (var i = 0; i < liL.length; i++) {
+        liL[i].style.color = "black";
+      }
+    }
+
+    function changeColor() {
+      var ul = document.querySelector("ul");
+      var li = ul.getElementsByTagName("li");
+      for (var i = 0; i < li.length; i++) {
+        li[i].style.color = "black";
+        if (i % 2 !== 0) {
+          li[i].style.color = "blue";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

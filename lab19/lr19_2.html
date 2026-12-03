@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+ <title>lr19_2</title>
+</head>
+<body>
+
+
+ <a href="#" id="myLink">хай</a>
+
+ <script>
+
+  const link = document.getElementById("myLink");
+
+  link.addEventListener("click", function(event) {
+   console.log("click");
+  });
+
+  link.addEventListener("mouseover", function(event) {
+   console.log("mouseover");
+  });
+
+  link.addEventListener("mouseout", function(event) {
+   console.log("mouseout");
+  });
+
+  link.addEventListener("focus", function(event) {
+   console.log("focus");
+  });
+
+  link.addEventListener("dblclick", function(event) {
+   console.log("dblclick");
+  });
+
+  
+ </script>
+</body>
+</html>

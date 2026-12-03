@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21_3</title>
+    
+</head>
+
+<body>
+    <form>
+        <textarea id="text" name="text"  rows="5" cols="20"></textarea>
+        <br>
+        <label for="search">искомая строка</label>
+        <br>
+        <input type="text" id="search" name="search">
+        <br>
+        <input type="button" value="Найти" onclick="searchText()">
+    </form>
+    <div id="result"></div>
+    <script>
+        function searchText() {
+            var text = document.getElementById("text").value;
+            var search = document.getElementById("search").value;
+
+            if (text.includes(search)) {
+                document.getElementById("result").innerHTML = "найдено";
+            } else {
+                document.getElementById("result").innerHTML = "не найдено";
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17_7</title>
+</head>
+
+<body>
+    <table id="table">
+    </table>
+    <script>
+        var table = document.getElementById("table");
+        table.style.borderCollapse = "collapse";
+
+        var data = [
+            ["1", "2", "3"],
+            ["4", "5", "6"],
+            ["7", "8", "9"],
+        ];
+
+        for (var i = 0; i < data.length; i++) {
+            var row = table.insertRow();
+            for (var j = 0; j < data.length; j++) {
+                var cell = row.insertCell(j);
+                cell.innerHTML = data[i][j];
+                cell.style.width = "50px";
+                cell.style.height = "50px";
+                if (i == 0 && j != 1 || i == 2 && j != 1) {
+                    cell.style.backgroundColor = "#C2E4FF";
+                } else if (i == 1 && j == 1) {
+                    cell.style.backgroundColor = "#FF9FC8";
+                } else {
+                    cell.style.backgroundColor = " #C6FFA0";
+                }
+                cell.style.padding = "15px"
+                if (j == 0) {
+                    cell.style.textAlign = "left";
+                   
+                } else if (j == 1) {
+                    cell.style.textAlign = "center";
+                    
+                } else {
+                    cell.style.textAlign = "right";
+                    
+                }
+
+                if (i == 0) {
+                    cell.style.verticalAlign = "top";
+                } else if (i == 2) {
+                    cell.style.verticalAlign = "bottom";
+                } else {
+                    cell.style.verticalAlign = "center";
+                }
+                row.appendChild(cell);
+            }
+            table.appendChild(row);
+        }
+    </script>
+</body>
+
+</html>

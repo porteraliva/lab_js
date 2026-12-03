@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>30_1</title>
+</head>
+<body>
+  <canvas id="canvas" width="150" height="50"></canvas>
+  <script>
+    var canvas = document.getElementById("canvas");
+    var context = canvas.getContext("2d");
+
+    
+    
+    function drawClock() {
+      
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      var date = new Date();
+      var hours = date.getHours();
+      var minutes = date.getMinutes();
+      var seconds = date.getSeconds();
+      
+      if (seconds < 10) {
+        seconds = "0" + seconds;
+      }
+
+      if (minutes < 10) {
+        minutes = "0" + minutes;
+      }
+
+      if (hours < 10) {
+        hours = "0" + hours;
+      }
+      
+      var time = hours + ":" + minutes + ":" + seconds;
+      context.font = "30px Times New Roman";
+      context.fillStyle = "black";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillStyle = "black";
+      context.fillText(time, canvas.width / 2, canvas.height / 2);
+     
+    }
+    function updateClock() {
+      drawClock();
+      setInterval(drawClock, 100);
+    }
+    window.onload = updateClock;
+
+    
+
+  </script>
+</body>
+</html>
